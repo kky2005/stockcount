@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stock Count">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://world.openfoodfacts.org https://images.openfoodfacts.org; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'">
+<title>Stock Count</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="home">
+  <p id="install" class="note" hidden>Before counting: tap Share, then "Add to Home Screen", and always open the app from that icon. Counts saved in Safari do not move to the icon.</p>
+  <button id="scanBtn" class="big">Scan item</button>
+  <button id="listBtn" class="big">Scanned items</button>
+  <p id="status" class="center"></p>
+  <button id="importBtn">Import product list (CSV)</button>
+  <input id="importFile" type="file" accept=".csv,text/csv,text/plain" hidden>
+</section>
+
+<section id="scan" hidden>
+  <div id="camera">
+    <video id="video" playsinline muted autoplay></video>
+    <div id="line"></div>
+    <p id="camMsg">Hold the barcode across the red line</p>
+  </div>
+  <div class="bar">
+    <button id="torchBtn" hidden>Light</button>
+    <button id="typeBtn">Type barcode</button>
+    <button id="scanDone">Done</button>
+  </div>
+</section>
+
+<section id="list" hidden>
+  <div class="bar"><button id="listBack">Back</button></div>
+  <input id="search" type="search" placeholder="Search name or barcode">
+  <p id="summary"></p>
+  <ul id="rows"></ul>
+  <button id="exportBtn" class="primary">Export to CSV</button>
+  <button id="clearBtn">Start a new stock count</button>
+</section>
+
+<div id="modal" hidden><form id="box" novalidate></form></div>
+<div id="toast" hidden></div>
+
+<script src="zxing.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
